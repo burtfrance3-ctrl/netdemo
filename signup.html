@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Netflix - Sign Up</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-container {
+            width: 400px;
+            background-color: #000;
+            padding: 50px;
+            border-radius: 5px;
+        }
+
+        .logo {
+            text-align: center;
+            color: #e50914;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+
+            background-color: #333;
+            border: none;
+            border-radius: 4px;
+
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #e50914;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+
+            background-color: #e50914;
+            color: white;
+
+            border: none;
+            border-radius: 4px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b20710;
+        }
+
+        .signin-text {
+            margin-top: 25px;
+            color: #aaa;
+        }
+
+        .signin-text a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .signin-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #aaa;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="signup-container">
+
+        <div class="logo">
+            NETFLIX
+        </div>
+
+        <h1>Sign Up</h1>
+
+        <form action="dashboard.html">
+
+            <input
+                type="text"
+                placeholder="Full Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                placeholder="Password"
+                required
+            >
+
+            <input
+                type="password"
+                placeholder="Confirm Password"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="signin-text">
+            Already have an account?
+            <a href="signin.html">Sign in.</a>
+        </p>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+
+</html>

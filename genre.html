@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Netflix - Series</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 80px;
+            background-color: #000;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e50914;
+            letter-spacing: 2px;
+        }
+
+        .account {
+            display: flex;
+            gap: 15px;
+        }
+
+        .account a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .account a:hover {
+            color: #e50914;
+        }
+        .logout {
+            color: white;
+            text-decoration: none;
+        }
+
+        .logout:hover {
+            color: #e50914;
+        }
+
+
+        /* MAIN */
+
+        main {
+            min-height: calc(100vh - 150px);
+            padding: 30px 8%;
+        }
+
+
+        /* NAVIGATION */
+
+        .category-nav {
+            width: 70%;
+            margin: 0 auto;
+
+            border: 2px solid #555;
+            border-radius: 25px;
+
+            display: flex;
+
+            overflow: hidden;
+
+            background-color: #1f1f1f;
+        }
+
+        .category-nav a {
+            flex: 1;
+
+            text-align: center;
+
+            color: white;
+            text-decoration: none;
+
+            padding: 15px;
+
+            border-right: 1px solid #555;
+
+            transition: 0.3s;
+        }
+
+        .category-nav a:last-child {
+            border-right: none;
+        }
+
+        .category-nav a:hover {
+            background-color: #e50914;
+        }
+
+
+        /* TITLE */
+
+        .movie-title {
+            text-align: center;
+
+            margin-top: 35px;
+            margin-bottom: 40px;
+        }
+
+        .movie-title h1 {
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .movie-title span {
+            color: #e50914;
+        }
+
+        .movie-title p {
+            margin-top: 8px;
+            color: #aaa;
+            font-size: 18px;
+        }
+
+
+        /* MOVIES */
+
+        .movies-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 150px;
+    max-width: 1000px;
+    margin: 40px auto;
+        }
+
+        .movie-card {
+    width: 160px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+ 
+       .poster a {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+        /* POSTER */
+
+            .poster {
+    width: 250px;
+    height: 400px;
+
+    background-color: #242424;
+    border: 2px solid #555;
+    border-radius: 8px;
+
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+        .poster:hover {
+            transform: scale(1.05);
+
+            border-color: #e50914;
+        }
+
+        .poster a {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+        }
+
+        .poster img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+
+        /* RATING */
+
+        .rating {
+            margin-top: 10px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+        .stars {
+            color: #ffc107;
+
+            font-size: 16px;
+        }
+
+        .rating-number {
+            color: #aaa;
+
+            font-size: 13px;
+        }
+
+
+        .movie-card h3 {
+            margin-top: 10px;
+
+            font-size: 16px;
+        }
+         footer {
+            min-height: 70px;
+            background-color: #000;
+            border-top: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            color: #aaa;
+        }
+
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #e50914;
+        }
+
+
+        /* TRAILER */
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        NETFLIX
+    </div>
+
+    <div class="account">
+
+        <a href="index.html" class="logout">
+            Log Out
+        </a>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="category-nav">
+
+        <a href="homepage.html">
+            HOME
+        </a>
+
+        <a href="movie.html">
+            MOVIES
+        </a>
+
+        <a href="series.html">
+            SERIES
+        </a>
+
+        <a href="genre.html">
+           COMEDY
+        </a>
+
+    </nav>
+
+
+    <!-- TITLE -->
+
+    <section class="movie-title">
+
+        <h1>
+            <span>Popular</span> Comedies
+        </h1>
+
+        <p>
+            in 2026
+        </p>
+
+    </section>
+
+
+    <!-- SERIES -->
+
+    <section class="movies-container">
+
+
+        <!-- SERIES 1 -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                
+
+                    <img src="gang.jpg"
+                         alt="Stranger Things">
+
+                </a>
+
+            </div>
+
+            <div class="rating">
+
+                <span class="stars">
+                    ★★★★★
+                </span>
+
+                <span class="rating-number">
+                    9.0/10
+                </span>
+
+            </div>
+
+            <h3>
+                CHENNAI CITY GANGSTERS
+            </h3>
+
+        </div>
+
+
+        <!-- SERIES 2 -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                
+
+                    <img src="daddy.jpg"
+                         alt="Squid Game">
+
+                </a>
+
+            </div>
+
+            <div class="rating">
+
+                <span class="stars">
+                    ★★★★☆
+                </span>
+
+                <span class="rating-number">
+                    8.5/10
+                </span>
+
+            </div>
+
+            <h3>
+                DADDY DAY CARE
+            </h3>
+
+        </div>
+
+
+        <!-- SERIES 3 -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                
+
+                    <img src="hang.jpg"
+                         alt="Wednesday">
+
+                </a>
+
+            </div>
+
+            <div class="rating">
+
+                <span class="stars">
+                    ★★★★☆
+                </span>
+
+                <span class="rating-number">
+                    8.0/10
+                </span>
+
+            </div>
+
+            <h3>
+               THE HANGOVER
+            </h3>
+
+        </div>
+
+
+        <!-- SERIES 4 -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+               
+
+                    <img src="kean.jpg"
+                         alt="Money Heist">
+
+                </a>
+
+            </div>
+
+            <div class="rating">
+
+                <span class="stars">
+                    ★★★★★
+                </span>
+
+                <span class="rating-number">
+                    9.0/10
+                </span>
+
+            </div>
+
+            <h3>
+              KEANU
+            </h3>
+
+        </div>
+
+
+        <!-- SERIES 5 -->
+
+        <div class="movie-card">
+
+            <div class="poster">
+
+                
+
+                    <img src="spy.jpg"
+                         alt="The Witcher">
+
+                </a>
+
+            </div>
+
+            <div class="rating">
+
+                <span class="stars">
+                    ★★★★☆
+                </span>
+
+                <span class="rating-number">
+                    8.2/10
+                </span>
+
+            </div>
+
+            <h3>
+                SPY NEXTDOOR
+            </h3>
+
+        </div>
+
+
+    </section>
+
+
+   
+
+
+</main>
+ <footer>
+
+        <p>漏 2026 Movies</p>
+
+        <a href="#">www.netflix.com</a>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,419 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    
+    <title>Netflix Movie Guides</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            height: 80px;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e50914;
+            letter-spacing: 2px;
+        }
+
+       
+
+        .account {
+            display: flex;
+            gap: 15px;
+        }
+
+        .account a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .account a:hover {
+            color: #e50914;
+        }
+
+        /* MAIN */
+        main {
+            min-height: calc(100vh - 150px);
+            padding: 30px 8%;
+        }
+
+        /* SECOND NAV */
+        .category-nav {
+            width: 70%;
+            margin: 0 auto;
+            border: 2px solid #555;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-around;
+            overflow: hidden;
+            background-color: #1f1f1f;
+        }
+
+        .category-nav a {
+            flex: 1;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-right: 1px solid #555;
+            transition: 0.3s;
+        }
+
+        .category-nav a:last-child {
+            border-right: none;
+        }
+
+        .category-nav a:hover {
+            background-color: #e50914;
+        }
+
+        /* TITLE */
+        .movie-title {
+            text-align: center;
+            margin-top: 35px;
+            margin-bottom: 40px;
+        }
+
+        .movie-title h1 {
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .movie-title span {
+            color: #e50914;
+        }
+
+        .movie-title p {
+            margin-top: 8px;
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        /* MOVIES */
+         .movies-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 150px;
+    max-width: 1000px;
+    margin: 40px auto;
+        }
+
+        .movie-card {
+    width: 160px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+ 
+       .poster a {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+        /* POSTER */
+
+            .poster {
+    width: 250px;
+    height: 400px;
+
+    background-color: #242424;
+    border: 2px solid #555;
+    border-radius: 8px;
+
+    overflow: hidden;
+    transition: 0.3s;
+}
+        .poster:hover {
+            transform: scale(1.05);
+            border-color: #e50914;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie-card h3 {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .rating {
+           margin-top: 10px;
+           color: #ffc107;
+           font-size: 20px;
+           letter-spacing: 2px;
+        }
+
+       .rating-number {
+           color: #aaa;
+           font-size: 14px;
+           margin-left: 5px;
+        }
+
+        /* TRAILER */
+        .trailer-section {
+            width: 60%;
+            margin: 60px auto 40px;
+            text-align: center;
+        }
+
+        .trailer-section h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .trailer-box {
+            width: 100%;
+            height: 300px;
+            border: 2px solid #555;
+            border-radius: 15px;
+            background-color: #1f1f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #888;
+        }
+
+        /* FOOTER */
+        footer {
+            min-height: 70px;
+            background-color: #000;
+            border-top: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            color: #aaa;
+        }
+
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #e50914;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .category-nav {
+                width: 100%;
+            }
+
+            .movies-container {
+                flex-direction: column;
+            }
+
+            .movie-card {
+                width: 260px;
+            }
+
+            .trailer-section {
+                width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            NETFLIX
+        </div>
+
+       
+
+        <div class="account">
+    <a href="signin.html" onclick="openLogin()">Sign In</a>
+    <a href="signup.html" onclick="openSignup()">Sign Up</a>
+</div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- Navigation inside main -->
+        <nav class="category-nav">
+            <a href="index.html">HOME</a>
+
+    <a href="movie.html">MOVIES</a>
+
+    <a href="series.html">SERIES</a>
+
+    <a href="genre.html">COMEDY</a>
+        </nav>
+
+
+        <!-- Popular Movies -->
+        <section class="movie-title">
+
+            <h1>
+                <span>Popular</span> Movies
+            </h1>
+
+            <p>in 2026</p>
+
+        </section>
+
+
+        <!-- Movie Posters -->
+        <section class="movies-container">
+
+
+            <!-- Movie 1 -->
+            <div class="movie-card">
+
+                <div class="poster">
+                <a href="signin.html">
+             <img src="images.jpg" alt="Avengers Endgame">
+              </a>
+              
+                </div>
+                <div class="rating">
+        ★★★★★
+        <span class="rating-number">9.0/10</span>
+    </div>
+
+                <h3>Avengers Endgame</h3>
+
+            </div>
+
+
+            <!-- Movie 2 -->
+            <div class="movie-card">
+
+                <div class="poster">
+                <a href="signin.html">
+        <img src="peaky.jpg" alt="Avengers Endgame">
+    </a>
+                </div>
+                <div class="rating">
+        ★★★★☆
+        <span class="rating-number">8.0/10</span>
+    </div>
+
+                <h3>Peaky Blinders:THE IMMORTAL MAN</h3>
+
+            </div>
+
+
+            <!-- Movie 3 -->
+            <div class="movie-card">
+
+                <div class="poster">
+                <a href="signin.html">
+        <img src="vacation.webp" alt="Avengers Endgame">
+    </a>
+                </div>
+                <div class="rating">
+       ★★★★★
+        <span class="rating-number">10/10</span>
+    </div>
+
+                <h3>People We Meet On Vacation</h3>
+
+            </div>
+
+            <div class="movie-card">
+
+                <div class="poster">
+                <a href="signin.html">
+        <img src="dooms.jpg" alt="Avengers Endgame">
+    </a>
+                </div>
+                <div class="rating">
+        ★★★★☆
+        <span class="rating-number">8.0/10</span>
+    </div>
+
+                <h3>Avengers Doomsday</h3>
+
+            </div>
+
+            <div class="movie-card">
+
+                <div class="poster">
+                <a href="signin.html">
+        <img src="hailmary.jpg" alt="Avengers Endgame">
+    </a>
+                </div>
+                <div class="rating">
+        ★★★★☆
+        <span class="rating-number">7.0/10</span>
+    </div>
+
+                <h3>Project Hail Mary</h3>
+
+            </div>
+
+        </section>
+
+
+        
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>漏 2026 Movies</p>
+
+        <a href="#">www.netflix.com</a>
+
+    </footer>
+
+</body>
+</html>
